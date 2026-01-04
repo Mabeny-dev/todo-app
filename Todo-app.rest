@@ -1,0 +1,49 @@
+### GET /
+
+GET http://localhost:8000
+
+
+### Regist a user POST /AUTH/REGISTER
+POST http://localhost:8000/auth/register
+Content-Type : application/json
+
+{
+    "username": "mabeny.johnson@gmail.com",
+    "password": "Saved@082015"
+}
+
+### Login a user POST /AUTH/LOGIN
+POST http://localhost:8000/auth/login
+Content-Type : application/json
+
+{
+    "username": "mabeny.johnson@gmail.com",
+    "password": "Saved@082015"
+}
+
+### fetch all todos GET /TODOS (Protected)
+GET http://localhost:8000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzY3NTU4MDI2LCJleHAiOjE3Njc2NDQ0MjZ9.wrs8KAX-x6cb_nG_MlnXe5Iyvsqhcc3rzFUWnmPPaCQ
+
+### Create a new todo POST /TODOS (Protected)
+POST http://localhost:8000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzY3NTU4MDI2LCJleHAiOjE3Njc2NDQ0MjZ9.wrs8KAX-x6cb_nG_MlnXe5Iyvsqhcc3rzFUWnmPPaCQ
+Content-Type: application/json
+
+{
+    "task" : "Finish coding the projects"
+}
+
+### update a todo PUT /TODOS/:ID (protect)
+PUT http://localhost:8000/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzY3NTU4MDI2LCJleHAiOjE3Njc2NDQ0MjZ9.wrs8KAX-x6cb_nG_MlnXe5Iyvsqhcc3rzFUWnmPPaCQ
+Content-Type: application/json
+
+{
+    "completed" : 1
+}
+
+
+### delete a todo DELETE /TODOS/:ID (protect)
+PUT http://localhost:8000/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzY3NTU4MDI2LCJleHAiOjE3Njc2NDQ0MjZ9.wrs8KAX-x6cb_nG_MlnXe5Iyvsqhcc3rzFUWnmPPaCQ
